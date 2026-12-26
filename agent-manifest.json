@@ -1,0 +1,78 @@
+{
+  "brand": "Agent Ready Audit Assistant",
+  "networks": [
+    {
+      "name": "agent_ready_audit",
+      "front_man": "audit_coordinator",
+      "hocon": "./agent_ready_audit.network.json",
+      "description": "Checks whether a small business website can be found, understood and used by AI agents, with fixes in plain English and Roman Urdu.",
+      "tags": [
+        "agentified-website",
+        "seo",
+        "audit"
+      ],
+      "sample_queries": [
+        "Audit the sample HTML I pasted for agent readiness",
+        "Why can agents not understand my business site?",
+        "Explain the fixes in Roman Urdu",
+        "Can you book a table for Saturday?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. No peer sites approved yet."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "audit_sample_html",
+      "get_audit_state"
+    ],
+    "bridge": "./bridge/action-bridge.html"
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agent_ready_audit",
+    "front_man": "audit_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#14532d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agent_ready_audit",
+        "front_man": "audit_coordinator",
+        "aliases": [
+          "agent_ready_audit",
+          "audit_coordinator"
+        ],
+        "url": "agent_ready_audit"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  }
+}

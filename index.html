@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Ready Audit</title>
+<link rel="stylesheet" href="assistant.css">
+<style>
+body{font-family:system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#1f2328}
+textarea{width:100%;min-height:180px;box-sizing:border-box}
+pre{white-space:pre-wrap;background:#f4f4f4;padding:1rem;border-radius:8px;overflow:auto}
+button{padding:.6rem 1rem;cursor:pointer}
+</style>
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<h1>Agent Ready Audit</h1>
+<p>Check whether AI agents can find, understand and trust a small business website. Paste sample page HTML below, or load a sample, then run the audit yourself or ask the assistant.</p>
+<p>Try asking the assistant: Audit the sample HTML I pasted for agent readiness. Why can agents not understand my business site? Explain the fixes in Roman Urdu.</p>
+<p><button id="sample" type="button">Load complete sample</button> <button id="weak" type="button">Load weak sample</button></p>
+<label for="html">Sample page HTML</label>
+<textarea id="html" placeholder="Paste page HTML here"></textarea>
+<p><button id="run" type="button">Run local audit</button></p>
+<h2>Report</h2>
+<pre id="out">No report yet.</pre>
+
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask Agent Ready Audit</h2>
+  <p>The assistant audits the sample HTML on this page and explains the findings in plain English or Roman Urdu. It cannot fetch other websites, book, buy or message any business.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant. If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+</body>
+</html>

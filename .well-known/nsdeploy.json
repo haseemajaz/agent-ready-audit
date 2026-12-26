@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agent_ready_audit",
+      "front_man": "audit_coordinator",
+      "aliases": [
+        "agent_ready_audit",
+        "audit_coordinator"
+      ],
+      "url": "agent_ready_audit"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
